@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programming Fundamentals – Edexcel iGCSE 4CP0</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+
+/* Hide radio inputs */
+input[type="radio"] { position:absolute; opacity:0; width:0; height:0; pointer-events:none; }
+
+/* Option labels styled as clickable blocks */
+label.opt {
+  display:block;
+  font-family:'Lato',sans-serif;
+  font-size:14pt;
+  padding:10px 16px;
+  border:2px solid #d0d0d0;
+  border-radius:6px;
+  background:#ffffff;
+  color:#333333;
+  cursor:pointer;
+  margin-bottom:8px;
+  line-height:1.4;
+  user-select:none;
+  -webkit-user-select:none;
+}
+label.opt:hover { background:#e3f2fd; border-color:#007BA6; }
+
+/* All feedback hidden by default */
+.fb { display:none; margin-top:10px; font-family:'Lato',sans-serif; font-size:13pt; line-height:1.5; padding:10px 14px; border-radius:6px; }
+.fb-ok  { background:#e8f5e9; color:#1b5e20; border:1px solid #81c784; }
+.fb-bad { background:#ffebee; color:#7f0000; border:1px solid #ef9a9a; }
+
+#q1_a:checked ~ .qbox1 label.opt { pointer-events:none; cursor:default; }
+#q1_a:checked ~ .qbox1 label[for='q1_a'] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q1_a:checked ~ .qbox1 label[for='q1_b'] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q1_a:checked ~ .qbox1 .fb1a { display:block; }
+#q1_b:checked ~ .qbox1 label.opt { pointer-events:none; cursor:default; }
+#q1_b:checked ~ .qbox1 label[for='q1_b'] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q1_b:checked ~ .qbox1 .fb1b { display:block; }
+#q1_c:checked ~ .qbox1 label.opt { pointer-events:none; cursor:default; }
+#q1_c:checked ~ .qbox1 label[for='q1_c'] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q1_c:checked ~ .qbox1 label[for='q1_b'] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q1_c:checked ~ .qbox1 .fb1c { display:block; }
+#q1_d:checked ~ .qbox1 label.opt { pointer-events:none; cursor:default; }
+#q1_d:checked ~ .qbox1 label[for='q1_d'] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q1_d:checked ~ .qbox1 label[for='q1_b'] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q1_d:checked ~ .qbox1 .fb1d { display:block; }
+#q2_a:checked ~ .qbox2 label.opt { pointer-events:none; cursor:default; }
+#q2_a:checked ~ .qbox2 label[for='q2_a'] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q2_a:checked ~ .qbox2 label[for='q2_c'] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q2_a:checked ~ .qbox2 .fb2a { display:block; }
+#q2_b:checked ~ .qbox2 label.opt { pointer-events:none; cursor:default; }
+#q2_b:checked ~ .qbox2 label[for='q2_b'] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q2_b:checked ~ .qbox2 label[for='q2_c'] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q2_b:checked ~ .qbox2 .fb2b { display:block; }
+#q2_c:checked ~ .qbox2 label.opt { pointer-events:none; cursor:default; }
+#q2_c:checked ~ .qbox2 label[for='q2_c'] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q2_c:checked ~ .qbox2 .fb2c { display:block; }
+#q2_d:checked ~ .qbox2 label.opt { pointer-events:none; cursor:default; }
+#q2_d:checked ~ .qbox2 label[for='q2_d'] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q2_d:checked ~ .qbox2 label[for='q2_c'] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q2_d:checked ~ .qbox2 .fb2d { display:block; }
+#q3_a:checked ~ .qbox3 label.opt { pointer-events:none; cursor:default; }
+#q3_a:checked ~ .qbox3 label[for='q3_a'] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q3_a:checked ~ .qbox3 label[for='q3_b'] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q3_a:checked ~ .qbox3 .fb3a { display:block; }
+#q3_b:checked ~ .qbox3 label.opt { pointer-events:none; cursor:default; }
+#q3_b:checked ~ .qbox3 label[for='q3_b'] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q3_b:checked ~ .qbox3 .fb3b { display:block; }
+#q3_c:checked ~ .qbox3 label.opt { pointer-events:none; cursor:default; }
+#q3_c:checked ~ .qbox3 label[for='q3_c'] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q3_c:checked ~ .qbox3 label[for='q3_b'] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q3_c:checked ~ .qbox3 .fb3c { display:block; }
+#q4_a:checked ~ .qbox4 label.opt { pointer-events:none; cursor:default; }
+#q4_a:checked ~ .qbox4 label[for='q4_a'] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q4_a:checked ~ .qbox4 label[for='q4_b'] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q4_a:checked ~ .qbox4 .fb4a { display:block; }
+#q4_b:checked ~ .qbox4 label.opt { pointer-events:none; cursor:default; }
+#q4_b:checked ~ .qbox4 label[for='q4_b'] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q4_b:checked ~ .qbox4 .fb4b { display:block; }
+#q4_c:checked ~ .qbox4 label.opt { pointer-events:none; cursor:default; }
+#q4_c:checked ~ .qbox4 label[for='q4_c'] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q4_c:checked ~ .qbox4 label[for='q4_b'] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q4_c:checked ~ .qbox4 .fb4c { display:block; }
+#q4_d:checked ~ .qbox4 label.opt { pointer-events:none; cursor:default; }
+#q4_d:checked ~ .qbox4 label[for='q4_d'] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q4_d:checked ~ .qbox4 label[for='q4_b'] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q4_d:checked ~ .qbox4 .fb4d { display:block; }
+#q5_a:checked ~ .qbox5 label.opt { pointer-events:none; cursor:default; }
+#q5_a:checked ~ .qbox5 label[for='q5_a'] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q5_a:checked ~ .qbox5 label[for='q5_b'] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q5_a:checked ~ .qbox5 .fb5a { display:block; }
+#q5_b:checked ~ .qbox5 label.opt { pointer-events:none; cursor:default; }
+#q5_b:checked ~ .qbox5 label[for='q5_b'] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q5_b:checked ~ .qbox5 .fb5b { display:block; }
+#q5_c:checked ~ .qbox5 label.opt { pointer-events:none; cursor:default; }
+#q5_c:checked ~ .qbox5 label[for='q5_c'] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q5_c:checked ~ .qbox5 label[for='q5_b'] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q5_c:checked ~ .qbox5 .fb5c { display:block; }
+#q5_d:checked ~ .qbox5 label.opt { pointer-events:none; cursor:default; }
+#q5_d:checked ~ .qbox5 label[for='q5_d'] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q5_d:checked ~ .qbox5 label[for='q5_b'] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q5_d:checked ~ .qbox5 .fb5d { display:block; }
+#q6_a:checked ~ .qbox6 label.opt { pointer-events:none; cursor:default; }
+#q6_a:checked ~ .qbox6 label[for='q6_a'] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q6_a:checked ~ .qbox6 label[for='q6_c'] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q6_a:checked ~ .qbox6 .fb6a { display:block; }
+#q6_b:checked ~ .qbox6 label.opt { pointer-events:none; cursor:default; }
+#q6_b:checked ~ .qbox6 label[for='q6_b'] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q6_b:checked ~ .qbox6 label[for='q6_c'] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q6_b:checked ~ .qbox6 .fb6b { display:block; }
+#q6_c:checked ~ .qbox6 label.opt { pointer-events:none; cursor:default; }
+#q6_c:checked ~ .qbox6 label[for='q6_c'] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q6_c:checked ~ .qbox6 .fb6c { display:block; }
+#q6_d:checked ~ .qbox6 label.opt { pointer-events:none; cursor:default; }
+#q6_d:checked ~ .qbox6 label[for='q6_d'] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q6_d:checked ~ .qbox6 label[for='q6_c'] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q6_d:checked ~ .qbox6 .fb6d { display:block; }
+#q7_a:checked ~ .qbox7 label.opt { pointer-events:none; cursor:default; }
+#q7_a:checked ~ .qbox7 label[for='q7_a'] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q7_a:checked ~ .qbox7 label[for='q7_b'] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q7_a:checked ~ .qbox7 .fb7a { display:block; }
+#q7_b:checked ~ .qbox7 label.opt { pointer-events:none; cursor:default; }
+#q7_b:checked ~ .qbox7 label[for='q7_b'] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q7_b:checked ~ .qbox7 .fb7b { display:block; }
+#q7_c:checked ~ .qbox7 label.opt { pointer-events:none; cursor:default; }
+#q7_c:checked ~ .qbox7 label[for='q7_c'] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q7_c:checked ~ .qbox7 label[for='q7_b'] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q7_c:checked ~ .qbox7 .fb7c { display:block; }
+#q8_a:checked ~ .qbox8 label.opt { pointer-events:none; cursor:default; }
+#q8_a:checked ~ .qbox8 label[for='q8_a'] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q8_a:checked ~ .qbox8 label[for='q8_b'] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q8_a:checked ~ .qbox8 .fb8a { display:block; }
+#q8_b:checked ~ .qbox8 label.opt { pointer-events:none; cursor:default; }
+#q8_b:checked ~ .qbox8 label[for='q8_b'] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q8_b:checked ~ .qbox8 .fb8b { display:block; }
+#q8_c:checked ~ .qbox8 label.opt { pointer-events:none; cursor:default; }
+#q8_c:checked ~ .qbox8 label[for='q8_c'] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q8_c:checked ~ .qbox8 label[for='q8_b'] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q8_c:checked ~ .qbox8 .fb8c { display:block; }
+#q8_d:checked ~ .qbox8 label.opt { pointer-events:none; cursor:default; }
+#q8_d:checked ~ .qbox8 label[for='q8_d'] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q8_d:checked ~ .qbox8 label[for='q8_b'] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q8_d:checked ~ .qbox8 .fb8d { display:block; }
+#q9_a:checked ~ .qbox9 label.opt { pointer-events:none; cursor:default; }
+#q9_a:checked ~ .qbox9 label[for='q9_a'] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q9_a:checked ~ .qbox9 label[for='q9_b'] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q9_a:checked ~ .qbox9 .fb9a { display:block; }
+#q9_b:checked ~ .qbox9 label.opt { pointer-events:none; cursor:default; }
+#q9_b:checked ~ .qbox9 label[for='q9_b'] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q9_b:checked ~ .qbox9 .fb9b { display:block; }
+#q9_c:checked ~ .qbox9 label.opt { pointer-events:none; cursor:default; }
+#q9_c:checked ~ .qbox9 label[for='q9_c'] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q9_c:checked ~ .qbox9 label[for='q9_b'] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q9_c:checked ~ .qbox9 .fb9c { display:block; }
+#q10_a:checked ~ .qbox10 label.opt { pointer-events:none; cursor:default; }
+#q10_a:checked ~ .qbox10 label[for='q10_a'] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q10_a:checked ~ .qbox10 label[for='q10_b'] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q10_a:checked ~ .qbox10 .fb10a { display:block; }
+#q10_b:checked ~ .qbox10 label.opt { pointer-events:none; cursor:default; }
+#q10_b:checked ~ .qbox10 label[for='q10_b'] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q10_b:checked ~ .qbox10 .fb10b { display:block; }
+#q10_c:checked ~ .qbox10 label.opt { pointer-events:none; cursor:default; }
+#q10_c:checked ~ .qbox10 label[for='q10_c'] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q10_c:checked ~ .qbox10 label[for='q10_b'] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q10_c:checked ~ .qbox10 .fb10c { display:block; }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#f5f5f5;font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;">
+<div style="max-width:900px;margin:0 auto;padding:0 0 60px;">
+
+  <!-- TITLE BANNER -->
+  <div style="background:#007BA6;padding:32px 40px 28px;">
+    <div style="font-family:'Lato',sans-serif;font-size:24pt;font-weight:700;color:#ffffff;margin:0 0 6px;">Programming Fundamentals – Pre-learning</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;color:rgba(255,255,255,0.88);">Edexcel iGCSE Computer Science (4CP0) &nbsp;|&nbsp; Year 10</div>
+    <div style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap;">
+      <span style="background:rgba(255,255,255,0.2);color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;padding:4px 14px;border-radius:20px;">&#9679; 60 minutes</span>
+      <span style="background:rgba(255,255,255,0.2);color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;padding:4px 14px;border-radius:20px;">&#9679; 11 topics</span>
+      <span style="background:rgba(255,255,255,0.2);color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;padding:4px 14px;border-radius:20px;">&#9679; Interactive questions included</span>
+    </div>
+  </div>
+
+  <!-- TABLE OF CONTENTS -->
+  <div style="background:#ffffff;border-bottom:1px solid #d0d0d0;padding:20px 40px;">
+    <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:12px;">Contents</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;">
+      <div style="display:flex;align-items:center;gap:8px;font-family:'Lato',sans-serif;font-size:12pt;color:#333333;"><div style="min-width:22px;height:22px;border-radius:50%;background:#007BA6;color:#fff;font-size:10pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">1</div>Variables and constants</div>
+      <div style="display:flex;align-items:center;gap:8px;font-family:'Lato',sans-serif;font-size:12pt;color:#333333;"><div style="min-width:22px;height:22px;border-radius:50%;background:#007BA6;color:#fff;font-size:10pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">2</div>Basic data types</div>
+      <div style="display:flex;align-items:center;gap:8px;font-family:'Lato',sans-serif;font-size:12pt;color:#333333;"><div style="min-width:22px;height:22px;border-radius:50%;background:#007BA6;color:#fff;font-size:10pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">3</div>Input and output</div>
+      <div style="display:flex;align-items:center;gap:8px;font-family:'Lato',sans-serif;font-size:12pt;color:#333333;"><div style="min-width:22px;height:22px;border-radius:50%;background:#007BA6;color:#fff;font-size:10pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">4</div>Operators</div>
+      <div style="display:flex;align-items:center;gap:8px;font-family:'Lato',sans-serif;font-size:12pt;color:#333333;"><div style="min-width:22px;height:22px;border-radius:50%;background:#007BA6;color:#fff;font-size:10pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">5</div>Selection</div>
+      <div style="display:flex;align-items:center;gap:8px;font-family:'Lato',sans-serif;font-size:12pt;color:#333333;"><div style="min-width:22px;height:22px;border-radius:50%;background:#007BA6;color:#fff;font-size:10pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">6</div>Count-controlled loops</div>
+      <div style="display:flex;align-items:center;gap:8px;font-family:'Lato',sans-serif;font-size:12pt;color:#333333;"><div style="min-width:22px;height:22px;border-radius:50%;background:#007BA6;color:#fff;font-size:10pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">7</div>Pre / post-condition loops</div>
+      <div style="display:flex;align-items:center;gap:8px;font-family:'Lato',sans-serif;font-size:12pt;color:#333333;"><div style="min-width:22px;height:22px;border-radius:50%;background:#007BA6;color:#fff;font-size:10pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">8</div>Arithmetic and BODMAS</div>
+      <div style="display:flex;align-items:center;gap:8px;font-family:'Lato',sans-serif;font-size:12pt;color:#333333;"><div style="min-width:22px;height:22px;border-radius:50%;background:#007BA6;color:#fff;font-size:10pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">9</div>Procedures</div>
+      <div style="display:flex;align-items:center;gap:8px;font-family:'Lato',sans-serif;font-size:12pt;color:#333333;"><div style="min-width:22px;height:22px;border-radius:50%;background:#007BA6;color:#fff;font-size:10pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">10</div>Functions</div>
+      <div style="display:flex;align-items:center;gap:8px;font-family:'Lato',sans-serif;font-size:12pt;color:#333333;"><div style="min-width:22px;height:22px;border-radius:50%;background:#007BA6;color:#fff;font-size:10pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">&#10003;</div>Summary</div>
+    </div>
+  </div>
+
+  <div style="padding:40px 40px 0;">
+
+<!-- ═══ TOPIC 1 – VARIABLES AND CONSTANTS ═══ -->
+<div style="margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid #d0d0d0;">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid #007BA6;">
+    <div style="min-width:36px;height:36px;border-radius:50%;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">1</div>
+    <div style="font-family:'Lato',sans-serif;font-size:18pt;font-weight:700;color:#007BA6;">Variables and constants</div>
+    <div style="margin-left:auto;font-family:'Lato',sans-serif;font-size:10pt;font-weight:700;color:#007BA6;background:#e3f2fd;padding:4px 12px;border-radius:20px;white-space:nowrap;border:1px solid #b3d4e8;">&#9679; ~5 minutes</div>
+  </div>
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:16px;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0 0 10px;">A <strong style="color:#C62828;">variable</strong> is a named location in memory that stores a value. The value can change while the program is running.</p>
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0;">A <strong style="color:#C62828;">constant</strong> is similar, but its value is fixed when the program is written and never changes. Constants prevent accidental changes to important values.</p>
+  </div>
+  <div style="border-left:4px solid #007BA6;background:#e3f2fd;padding:12px 16px;border-radius:0 6px 6px 0;margin:14px 0;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#0d47a1;line-height:1.6;margin:0;">In <strong>4CP0 pseudocode</strong> the assignment symbol is <code style="font-family:'Courier New',monospace;">&#8592;</code>. In Python use <code style="font-family:'Courier New',monospace;">=</code>. Constants are written in <strong>ALL_CAPS</strong> by convention.</p>
+  </div>
+  <div style="background:#1e1e2e;border-radius:6px;padding:16px 20px;margin:14px 0;overflow-x:auto;">
+    <code style="font-family:'Courier New',Courier,monospace;font-size:12pt;line-height:1.7;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#6c7086;font-style:italic;"># Python examples</span>
+score       <span style="color:#89b4fa;">=</span> <span style="color:#fab387;">0</span>         <span style="color:#6c7086;font-style:italic;"># variable — value can change</span>
+player_name <span style="color:#89b4fa;">=</span> <span style="color:#a6e3a1;">"Alex"</span>    <span style="color:#6c7086;font-style:italic;"># variable — stores a string</span>
+MAX_LIVES   <span style="color:#89b4fa;">=</span> <span style="color:#fab387;">3</span>         <span style="color:#6c7086;font-style:italic;"># constant — should not change</span>
+score <span style="color:#89b4fa;">=</span> score <span style="color:#89b4fa;">+</span> <span style="color:#fab387;">10</span>      <span style="color:#6c7086;font-style:italic;"># update the variable</span>
+<span style="color:#89dceb;">print</span>(score)             <span style="color:#6c7086;font-style:italic;"># outputs: 10</span></code>
+  </div>
+  <div style="border-left:4px solid #00796B;background:#e8f5e9;padding:12px 16px;border-radius:0 6px 6px 0;margin:14px 0;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;font-style:italic;color:#00796B;line-height:1.6;margin:0;">Naming rules: start with a letter or underscore, no spaces, be meaningful. <code style="font-family:'Courier New',monospace;">s</code> is poor; <code style="font-family:'Courier New',monospace;">student_score</code> is good.</p>
+  </div>
+  <input type="radio" id="q1_a" name="q1">
+<input type="radio" id="q1_b" name="q1">
+<input type="radio" id="q1_c" name="q1">
+<input type="radio" id="q1_d" name="q1">
+<div class="qbox1" style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-top:20px;">
+  <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#10003; Check your understanding</div>
+  <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:14px;line-height:1.5;">Which of the following correctly declares a constant in Python, following naming conventions?</div>
+  <label for="q1_a" class="opt">const TAX_RATE = 0.2</label>
+<label for="q1_b" class="opt">TAX_RATE = 0.2</label>
+<label for="q1_c" class="opt">tax_rate = 0.2</label>
+<label for="q1_d" class="opt">Taxrate = 0.2</label>
+
+  <div class="fb fb-bad fb1a">&#10007; Python does not use a const keyword — that is JavaScript.</div>
+<div class="fb fb-ok fb1b">&#10003; Correct! Python constants use ALL_CAPS with a regular assignment operator.</div>
+<div class="fb fb-bad fb1c">&#10007; tax_rate is lower case — constants should be ALL_CAPS by convention.</div>
+<div class="fb fb-bad fb1d">&#10007; Taxrate is mixed case — neither a well-named constant nor a well-named variable.</div>
+
+</div>
+</div>
+
+<!-- ═══ TOPIC 2 – DATA TYPES ═══ -->
+<div style="margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid #d0d0d0;">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid #007BA6;">
+    <div style="min-width:36px;height:36px;border-radius:50%;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">2</div>
+    <div style="font-family:'Lato',sans-serif;font-size:18pt;font-weight:700;color:#007BA6;">Basic data types</div>
+    <div style="margin-left:auto;font-family:'Lato',sans-serif;font-size:10pt;font-weight:700;color:#007BA6;background:#e3f2fd;padding:4px 12px;border-radius:20px;white-space:nowrap;border:1px solid #b3d4e8;">&#9679; ~5 minutes</div>
+  </div>
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:16px;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0;">Every piece of data has a <strong style="color:#C62828;">data type</strong>. Using the wrong type causes errors. The 4CP0 specification focuses on these core types:</p>
+  </div>
+  <div style="overflow-x:auto;margin:14px 0;">
+    <table style="width:100%;border-collapse:collapse;font-family:'Lato',sans-serif;font-size:13pt;">
+      <thead><tr>
+        <th style="background:#007BA6;color:#fff;padding:10px 14px;text-align:left;font-weight:700;border:1px solid #007BA6;">Type</th>
+        <th style="background:#007BA6;color:#fff;padding:10px 14px;text-align:left;font-weight:700;border:1px solid #007BA6;">Description</th>
+        <th style="background:#007BA6;color:#fff;padding:10px 14px;text-align:left;font-weight:700;border:1px solid #007BA6;">Example values</th>
+        <th style="background:#007BA6;color:#fff;padding:10px 14px;text-align:left;font-weight:700;border:1px solid #007BA6;">Python type</th>
+      </tr></thead>
+      <tbody>
+        <tr><td style="padding:9px 14px;border:1px solid #d0d0d0;"><strong style="color:#C62828;">Integer</strong></td><td style="padding:9px 14px;border:1px solid #d0d0d0;">Whole number</td><td style="padding:9px 14px;border:1px solid #d0d0d0;">0, 42, -7</td><td style="padding:9px 14px;border:1px solid #d0d0d0;"><code style="font-family:'Courier New',monospace;">int</code></td></tr>
+        <tr><td style="padding:9px 14px;border:1px solid #d0d0d0;background:#f9f9f9;"><strong style="color:#C62828;">Real / Float</strong></td><td style="padding:9px 14px;border:1px solid #d0d0d0;background:#f9f9f9;">Decimal number</td><td style="padding:9px 14px;border:1px solid #d0d0d0;background:#f9f9f9;">3.14, -0.5</td><td style="padding:9px 14px;border:1px solid #d0d0d0;background:#f9f9f9;"><code style="font-family:'Courier New',monospace;">float</code></td></tr>
+        <tr><td style="padding:9px 14px;border:1px solid #d0d0d0;"><strong style="color:#C62828;">Boolean</strong></td><td style="padding:9px 14px;border:1px solid #d0d0d0;">True or False only</td><td style="padding:9px 14px;border:1px solid #d0d0d0;">True, False</td><td style="padding:9px 14px;border:1px solid #d0d0d0;"><code style="font-family:'Courier New',monospace;">bool</code></td></tr>
+        <tr><td style="padding:9px 14px;border:1px solid #d0d0d0;background:#f9f9f9;"><strong style="color:#C62828;">String</strong></td><td style="padding:9px 14px;border:1px solid #d0d0d0;background:#f9f9f9;">Sequence of characters</td><td style="padding:9px 14px;border:1px solid #d0d0d0;background:#f9f9f9;">"Hello"</td><td style="padding:9px 14px;border:1px solid #d0d0d0;background:#f9f9f9;"><code style="font-family:'Courier New',monospace;">str</code></td></tr>
+        <tr><td style="padding:9px 14px;border:1px solid #d0d0d0;"><strong style="color:#C62828;">Char</strong></td><td style="padding:9px 14px;border:1px solid #d0d0d0;">Single character</td><td style="padding:9px 14px;border:1px solid #d0d0d0;">'A', '5'</td><td style="padding:9px 14px;border:1px solid #d0d0d0;">Single-char <code style="font-family:'Courier New',monospace;">str</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div style="border-left:4px solid #C62828;background:#ffebee;padding:12px 16px;border-radius:0 6px 6px 0;margin:14px 0;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#7f0000;line-height:1.6;margin:0;"><strong style="color:#C62828;">Exam trap:</strong> <code style="font-family:'Courier New',monospace;">"123"</code> (with quotes) is a <strong>string</strong>. Convert it with <code style="font-family:'Courier New',monospace;">int("123")</code>. This is called <strong style="color:#C62828;">type casting</strong>.</p>
+  </div>
+  <div style="background:#1e1e2e;border-radius:6px;padding:16px 20px;margin:14px 0;overflow-x:auto;">
+    <code style="font-family:'Courier New',Courier,monospace;font-size:12pt;line-height:1.7;color:#cdd6f4;white-space:pre;display:block;">age    <span style="color:#89b4fa;">=</span> <span style="color:#fab387;">15</span>            <span style="color:#6c7086;font-style:italic;"># int</span>
+height <span style="color:#89b4fa;">=</span> <span style="color:#fab387;">1.75</span>          <span style="color:#6c7086;font-style:italic;"># float</span>
+name   <span style="color:#89b4fa;">=</span> <span style="color:#a6e3a1;">"Jamie"</span>        <span style="color:#6c7086;font-style:italic;"># string</span>
+passed <span style="color:#89b4fa;">=</span> <span style="color:#cba6f7;">True</span>           <span style="color:#6c7086;font-style:italic;"># boolean</span>
+converted <span style="color:#89b4fa;">=</span> <span style="color:#89dceb;">int</span>(<span style="color:#a6e3a1;">"42"</span>)  <span style="color:#6c7086;font-style:italic;"># cast string to int: gives 42</span></code>
+  </div>
+  <input type="radio" id="q2_a" name="q2">
+<input type="radio" id="q2_b" name="q2">
+<input type="radio" id="q2_c" name="q2">
+<input type="radio" id="q2_d" name="q2">
+<div class="qbox2" style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-top:20px;">
+  <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#10003; Check your understanding</div>
+  <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:14px;line-height:1.5;">What data type is the value <code style="font-family:'Courier New',monospace;background:#eeeeee;padding:1px 5px;border-radius:3px;">False</code>?</div>
+  <label for="q2_a" class="opt">String</label>
+<label for="q2_b" class="opt">Integer</label>
+<label for="q2_c" class="opt">Boolean</label>
+<label for="q2_d" class="opt">Float</label>
+
+  <div class="fb fb-bad fb2a">&#10007; String values are always wrapped in quotation marks, e.g. "False".</div>
+<div class="fb fb-bad fb2b">&#10007; False is not a number — it cannot be used directly in arithmetic.</div>
+<div class="fb fb-ok fb2c">&#10003; Correct! True and False are Boolean values.</div>
+<div class="fb fb-bad fb2d">&#10007; Float is for decimal numbers such as 3.14.</div>
+
+</div>
+</div>
+
+<!-- ═══ TOPIC 3 – INPUT AND OUTPUT ═══ -->
+<div style="margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid #d0d0d0;">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid #007BA6;">
+    <div style="min-width:36px;height:36px;border-radius:50%;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">3</div>
+    <div style="font-family:'Lato',sans-serif;font-size:18pt;font-weight:700;color:#007BA6;">Input and output</div>
+    <div style="margin-left:auto;font-family:'Lato',sans-serif;font-size:10pt;font-weight:700;color:#007BA6;background:#e3f2fd;padding:4px 12px;border-radius:20px;white-space:nowrap;border:1px solid #b3d4e8;">&#9679; ~5 minutes</div>
+  </div>
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:16px;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0;"><strong style="color:#C62828;">Output</strong> means displaying information to the user. <strong style="color:#C62828;">Input</strong> means reading data the user types in.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0;">
+    <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:16px 18px;">
+      <div style="font-family:'Lato',sans-serif;font-size:13pt;font-weight:700;color:#007BA6;margin-bottom:8px;">Output in Python</div>
+      <div style="background:#1e1e2e;border-radius:6px;padding:12px 14px;overflow-x:auto;"><code style="font-family:'Courier New',monospace;font-size:12pt;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#89dceb;">print</span>(<span style="color:#a6e3a1;">"Hello"</span>)
+<span style="color:#89dceb;">print</span>(score)
+<span style="color:#89dceb;">print</span>(<span style="color:#a6e3a1;">"Score:"</span>, score)</code></div>
+    </div>
+    <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:16px 18px;">
+      <div style="font-family:'Lato',sans-serif;font-size:13pt;font-weight:700;color:#007BA6;margin-bottom:8px;">Input in Python</div>
+      <div style="background:#1e1e2e;border-radius:6px;padding:12px 14px;overflow-x:auto;"><code style="font-family:'Courier New',monospace;font-size:12pt;color:#cdd6f4;white-space:pre;display:block;">name <span style="color:#89b4fa;">=</span> <span style="color:#89dceb;">input</span>(<span style="color:#a6e3a1;">"Name? "</span>)
+age  <span style="color:#89b4fa;">=</span> <span style="color:#89dceb;">int</span>(<span style="color:#89dceb;">input</span>(<span style="color:#a6e3a1;">"Age? "</span>))</code></div>
+    </div>
+  </div>
+  <div style="border-left:4px solid #C62828;background:#ffebee;padding:12px 16px;border-radius:0 6px 6px 0;margin:14px 0;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#7f0000;line-height:1.6;margin:0;"><strong style="color:#C62828;">Important:</strong> <code style="font-family:'Courier New',monospace;">input()</code> always returns a <strong>string</strong>. Always cast immediately: <code style="font-family:'Courier New',monospace;">age = int(input("Age: "))</code></p>
+  </div>
+  <div style="background:#1e1e2e;border-radius:6px;padding:16px 20px;margin:14px 0;overflow-x:auto;">
+    <code style="font-family:'Courier New',Courier,monospace;font-size:12pt;line-height:1.7;color:#cdd6f4;white-space:pre;display:block;">name <span style="color:#89b4fa;">=</span> <span style="color:#89dceb;">input</span>(<span style="color:#a6e3a1;">"Enter your name: "</span>)
+age  <span style="color:#89b4fa;">=</span> <span style="color:#89dceb;">int</span>(<span style="color:#89dceb;">input</span>(<span style="color:#a6e3a1;">"Enter your age: "</span>))
+<span style="color:#89dceb;">print</span>(<span style="color:#a6e3a1;">"Hello, "</span> <span style="color:#89b4fa;">+</span> name)
+<span style="color:#89dceb;">print</span>(<span style="color:#a6e3a1;">f"Next year you will be {age + 1}"</span>)</code>
+  </div>
+  <div style="border-left:4px solid #007BA6;background:#e3f2fd;padding:12px 16px;border-radius:0 6px 6px 0;margin:14px 0;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#0d47a1;line-height:1.6;margin:0;">4CP0 pseudocode: <code style="font-family:'Courier New',monospace;font-weight:700;color:#007BA6;">INPUT name</code> and <code style="font-family:'Courier New',monospace;font-weight:700;color:#007BA6;">OUTPUT "Hello"</code>.</p>
+  </div>
+  <input type="radio" id="q3_a" name="q3">
+<input type="radio" id="q3_b" name="q3">
+<input type="radio" id="q3_c" name="q3">
+<div class="qbox3" style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-top:20px;">
+  <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#10003; Check your understanding</div>
+  <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:14px;line-height:1.5;">A student writes <code style="font-family:'Courier New',monospace;background:#eeeeee;padding:1px 4px;">num = input("Number: ")</code> then tries <code style="font-family:'Courier New',monospace;background:#eeeeee;padding:1px 4px;">print(num + 5)</code>. What happens?</div>
+  <label for="q3_a" class="opt">It prints the number plus 5 correctly.</label>
+<label for="q3_b" class="opt">It raises a TypeError — input() returns a string.</label>
+<label for="q3_c" class="opt">It prints the digits followed by "5".</label>
+
+  <div class="fb fb-bad fb3a">&#10007; Python does not silently fix type mismatches.</div>
+<div class="fb fb-ok fb3b">&#10003; Correct! input() returns a string. Write int(input(...)) to receive a number.</div>
+<div class="fb fb-bad fb3c">&#10007; Python will not automatically convert the types.</div>
+
+</div>
+</div>
+
+<!-- ═══ TOPIC 4 – OPERATORS ═══ -->
+<div style="margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid #d0d0d0;">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid #007BA6;">
+    <div style="min-width:36px;height:36px;border-radius:50%;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">4</div>
+    <div style="font-family:'Lato',sans-serif;font-size:18pt;font-weight:700;color:#007BA6;">Arithmetic, Boolean and logical operators</div>
+    <div style="margin-left:auto;font-family:'Lato',sans-serif;font-size:10pt;font-weight:700;color:#007BA6;background:#e3f2fd;padding:4px 12px;border-radius:20px;white-space:nowrap;border:1px solid #b3d4e8;">&#9679; ~6 minutes</div>
+  </div>
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:16px;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0;"><strong style="color:#C62828;">Operators</strong> perform calculations, comparisons and logical decisions. There are three families to know for 4CP0:</p>
+  </div>
+  <div style="overflow-x:auto;margin:14px 0;">
+    <table style="width:100%;border-collapse:collapse;font-family:'Lato',sans-serif;font-size:13pt;">
+      <thead><tr>
+        <th style="background:#007BA6;color:#fff;padding:10px 14px;text-align:left;font-weight:700;border:1px solid #007BA6;">Family</th>
+        <th style="background:#007BA6;color:#fff;padding:10px 14px;text-align:left;font-weight:700;border:1px solid #007BA6;">Operators</th>
+        <th style="background:#007BA6;color:#fff;padding:10px 14px;text-align:left;font-weight:700;border:1px solid #007BA6;">Returns</th>
+        <th style="background:#007BA6;color:#fff;padding:10px 14px;text-align:left;font-weight:700;border:1px solid #007BA6;">Example</th>
+      </tr></thead>
+      <tbody>
+        <tr><td style="padding:9px 14px;border:1px solid #d0d0d0;"><strong style="color:#C62828;">Arithmetic</strong></td><td style="padding:9px 14px;border:1px solid #d0d0d0;"><code style="font-family:'Courier New',monospace;">+ - * / // % **</code></td><td style="padding:9px 14px;border:1px solid #d0d0d0;">Number</td><td style="padding:9px 14px;border:1px solid #d0d0d0;"><code style="font-family:'Courier New',monospace;">10 % 3 &rarr; 1</code></td></tr>
+        <tr><td style="padding:9px 14px;border:1px solid #d0d0d0;background:#f9f9f9;"><strong style="color:#C62828;">Comparison</strong></td><td style="padding:9px 14px;border:1px solid #d0d0d0;background:#f9f9f9;"><code style="font-family:'Courier New',monospace;">== != &gt; &lt; &gt;= &lt;=</code></td><td style="padding:9px 14px;border:1px solid #d0d0d0;background:#f9f9f9;">True / False</td><td style="padding:9px 14px;border:1px solid #d0d0d0;background:#f9f9f9;"><code style="font-family:'Courier New',monospace;">5 == 5 &rarr; True</code></td></tr>
+        <tr><td style="padding:9px 14px;border:1px solid #d0d0d0;"><strong style="color:#C62828;">Logical</strong></td><td style="padding:9px 14px;border:1px solid #d0d0d0;"><code style="font-family:'Courier New',monospace;">and &nbsp;or &nbsp;not</code></td><td style="padding:9px 14px;border:1px solid #d0d0d0;">True / False</td><td style="padding:9px 14px;border:1px solid #d0d0d0;"><code style="font-family:'Courier New',monospace;">age &gt; 15 and age &lt; 18</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div style="background:#1e1e2e;border-radius:6px;padding:16px 20px;margin:14px 0;overflow-x:auto;">
+    <code style="font-family:'Courier New',Courier,monospace;font-size:12pt;line-height:1.7;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#89dceb;">print</span>(<span style="color:#fab387;">10</span> <span style="color:#89b4fa;">+</span> <span style="color:#fab387;">3</span>)    <span style="color:#6c7086;font-style:italic;"># 13</span>
+<span style="color:#89dceb;">print</span>(<span style="color:#fab387;">10</span> <span style="color:#89b4fa;">//</span> <span style="color:#fab387;">3</span>)   <span style="color:#6c7086;font-style:italic;"># 3   integer division</span>
+<span style="color:#89dceb;">print</span>(<span style="color:#fab387;">10</span> <span style="color:#89b4fa;">%</span> <span style="color:#fab387;">3</span>)    <span style="color:#6c7086;font-style:italic;"># 1   modulo — remainder</span>
+<span style="color:#89dceb;">print</span>(<span style="color:#fab387;">2</span> <span style="color:#89b4fa;">**</span> <span style="color:#fab387;">8</span>)    <span style="color:#6c7086;font-style:italic;"># 256 power</span></code>
+  </div>
+  <div style="border-left:4px solid #00796B;background:#e8f5e9;padding:12px 16px;border-radius:0 6px 6px 0;margin:14px 0;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;font-style:italic;color:#00796B;line-height:1.6;margin:0;">Exam tip: use <code style="font-family:'Courier New',monospace;">number % 2 == 0</code> to test if a number is even — this appears often in exam questions.</p>
+  </div>
+  <input type="radio" id="q4_a" name="q4">
+<input type="radio" id="q4_b" name="q4">
+<input type="radio" id="q4_c" name="q4">
+<input type="radio" id="q4_d" name="q4">
+<div class="qbox4" style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-top:20px;">
+  <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#10003; Check your understanding</div>
+  <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:14px;line-height:1.5;">What is the result of <code style="font-family:'Courier New',monospace;background:#eeeeee;padding:1px 5px;">17 % 5</code>?</div>
+  <label for="q4_a" class="opt">3</label>
+<label for="q4_b" class="opt">2</label>
+<label for="q4_c" class="opt">3.4</label>
+<label for="q4_d" class="opt">5</label>
+
+  <div class="fb fb-bad fb4a">&#10007; 3 is the quotient — how many times 5 goes into 17. Modulo gives the remainder.</div>
+<div class="fb fb-ok fb4b">&#10003; Correct! 17 = 5 x 3 + 2, so the remainder is 2.</div>
+<div class="fb fb-bad fb4c">&#10007; 3.4 is the result of regular division (17 / 5), not modulo.</div>
+<div class="fb fb-bad fb4d">&#10007; 5 would be the result in a different calculation entirely.</div>
+
+</div>
+</div>
+
+<!-- ═══ TOPIC 5 – SELECTION ═══ -->
+<div style="margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid #d0d0d0;">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid #007BA6;">
+    <div style="min-width:36px;height:36px;border-radius:50%;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">5</div>
+    <div style="font-family:'Lato',sans-serif;font-size:18pt;font-weight:700;color:#007BA6;">Selection</div>
+    <div style="margin-left:auto;font-family:'Lato',sans-serif;font-size:10pt;font-weight:700;color:#007BA6;background:#e3f2fd;padding:4px 12px;border-radius:20px;white-space:nowrap;border:1px solid #b3d4e8;">&#9679; ~6 minutes</div>
+  </div>
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:16px;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0 0 10px;"><strong style="color:#C62828;">Selection</strong> allows a program to make decisions. It chooses which block of code to run based on a condition.</p>
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0;">Conditions are evaluated top to bottom. Once a True condition is found, the rest are skipped.</p>
+  </div>
+  <div style="background:#1e1e2e;border-radius:6px;padding:16px 20px;margin:14px 0;overflow-x:auto;">
+    <code style="font-family:'Courier New',Courier,monospace;font-size:12pt;line-height:1.7;color:#cdd6f4;white-space:pre;display:block;">score <span style="color:#89b4fa;">=</span> <span style="color:#89dceb;">int</span>(<span style="color:#89dceb;">input</span>(<span style="color:#a6e3a1;">"Enter score: "</span>))
+<span style="color:#cba6f7;">if</span> score <span style="color:#89b4fa;">&gt;=</span> <span style="color:#fab387;">70</span><span style="color:#89b4fa;">:</span>
+    <span style="color:#89dceb;">print</span>(<span style="color:#a6e3a1;">"Grade: A"</span>)
+<span style="color:#cba6f7;">elif</span> score <span style="color:#89b4fa;">&gt;=</span> <span style="color:#fab387;">55</span><span style="color:#89b4fa;">:</span>
+    <span style="color:#89dceb;">print</span>(<span style="color:#a6e3a1;">"Grade: B"</span>)
+<span style="color:#cba6f7;">elif</span> score <span style="color:#89b4fa;">&gt;=</span> <span style="color:#fab387;">40</span><span style="color:#89b4fa;">:</span>
+    <span style="color:#89dceb;">print</span>(<span style="color:#a6e3a1;">"Grade: C"</span>)
+<span style="color:#cba6f7;">else</span><span style="color:#89b4fa;">:</span>
+    <span style="color:#89dceb;">print</span>(<span style="color:#a6e3a1;">"Grade: U"</span>)</code>
+  </div>
+  <div style="border-left:4px solid #C62828;background:#ffebee;padding:12px 16px;border-radius:0 6px 6px 0;margin:14px 0;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#7f0000;line-height:1.6;margin:0;"><strong style="color:#C62828;">Indentation matters:</strong> Python uses 4 spaces to mark what is inside an IF block. Wrong indentation causes an <code style="font-family:'Courier New',monospace;">IndentationError</code>.</p>
+  </div>
+  <div style="border-left:4px solid #00796B;background:#e8f5e9;padding:12px 16px;border-radius:0 6px 6px 0;margin:14px 0;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;font-style:italic;color:#00796B;line-height:1.6;margin:0;">4CP0 pseudocode: <code style="font-family:'Courier New',monospace;font-weight:700;color:#007BA6;">IF condition THEN &hellip; ELSE &hellip; ENDIF</code>. Always include <code style="font-family:'Courier New',monospace;font-weight:700;color:#007BA6;">ENDIF</code>.</p>
+  </div>
+  <input type="radio" id="q5_a" name="q5">
+<input type="radio" id="q5_b" name="q5">
+<input type="radio" id="q5_c" name="q5">
+<input type="radio" id="q5_d" name="q5">
+<div class="qbox5" style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-top:20px;">
+  <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#10003; Check your understanding</div>
+  <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:14px;line-height:1.5;">If <code style="font-family:'Courier New',monospace;background:#eeeeee;padding:1px 5px;">score = 60</code>, what does the grading code output?</div>
+  <label for="q5_a" class="opt">Grade: A</label>
+<label for="q5_b" class="opt">Grade: B</label>
+<label for="q5_c" class="opt">Grade: C</label>
+<label for="q5_d" class="opt">Grade: U</label>
+
+  <div class="fb fb-bad fb5a">&#10007; 60 is not >= 70, so Grade A is skipped.</div>
+<div class="fb fb-ok fb5b">&#10003; Correct! 60 >= 55 is True, so Grade B runs and the rest are skipped.</div>
+<div class="fb fb-bad fb5c">&#10007; Python stops at the first True condition. Grade B is reached before Grade C.</div>
+<div class="fb fb-bad fb5d">&#10007; 60 is above 40, so the else branch for Grade U is never reached.</div>
+
+</div>
+</div>
+
+<!-- ═══ TOPIC 6 – COUNT-CONTROLLED LOOPS ═══ -->
+<div style="margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid #d0d0d0;">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid #007BA6;">
+    <div style="min-width:36px;height:36px;border-radius:50%;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">6</div>
+    <div style="font-family:'Lato',sans-serif;font-size:18pt;font-weight:700;color:#007BA6;">Count-controlled loops</div>
+    <div style="margin-left:auto;font-family:'Lato',sans-serif;font-size:10pt;font-weight:700;color:#007BA6;background:#e3f2fd;padding:4px 12px;border-radius:20px;white-space:nowrap;border:1px solid #b3d4e8;">&#9679; ~5 minutes</div>
+  </div>
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:16px;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0;">A <strong style="color:#C62828;">count-controlled loop</strong> (FOR loop) repeats a fixed, known number of times.</p>
+  </div>
+  <div style="background:#1e1e2e;border-radius:6px;padding:16px 20px;margin:14px 0;overflow-x:auto;">
+    <code style="font-family:'Courier New',Courier,monospace;font-size:12pt;line-height:1.7;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#cba6f7;">for</span> i <span style="color:#cba6f7;">in</span> <span style="color:#89dceb;">range</span>(<span style="color:#fab387;">1</span>, <span style="color:#fab387;">6</span>)<span style="color:#89b4fa;">:</span>
+    <span style="color:#89dceb;">print</span>(i)       <span style="color:#6c7086;font-style:italic;"># outputs 1, 2, 3, 4, 5</span>
+
+<span style="color:#cba6f7;">for</span> i <span style="color:#cba6f7;">in</span> <span style="color:#89dceb;">range</span>(<span style="color:#fab387;">0</span>, <span style="color:#fab387;">10</span>, <span style="color:#fab387;">2</span>)<span style="color:#89b4fa;">:</span>
+    <span style="color:#89dceb;">print</span>(i)       <span style="color:#6c7086;font-style:italic;"># outputs 0, 2, 4, 6, 8</span></code>
+  </div>
+  <div style="border-left:4px solid #C62828;background:#ffebee;padding:12px 16px;border-radius:0 6px 6px 0;margin:14px 0;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#7f0000;line-height:1.6;margin:0;"><strong style="color:#C62828;">Common mistake:</strong> The stop value in <code style="font-family:'Courier New',monospace;">range()</code> is <strong>never included</strong>. To loop 1 to 10 inclusive write <code style="font-family:'Courier New',monospace;">range(1, 11)</code>.</p>
+  </div>
+  <div style="border-left:4px solid #00796B;background:#e8f5e9;padding:12px 16px;border-radius:0 6px 6px 0;margin:14px 0;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;font-style:italic;color:#00796B;line-height:1.6;margin:0;">4CP0 pseudocode: <code style="font-family:'Courier New',monospace;font-weight:700;color:#007BA6;">FOR i &larr; 1 TO 10 &hellip; NEXT i</code>. In Python: <code style="font-family:'Courier New',monospace;">for i in range(1, 11):</code></p>
+  </div>
+  <input type="radio" id="q6_a" name="q6">
+<input type="radio" id="q6_b" name="q6">
+<input type="radio" id="q6_c" name="q6">
+<input type="radio" id="q6_d" name="q6">
+<div class="qbox6" style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-top:20px;">
+  <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#10003; Check your understanding</div>
+  <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:14px;line-height:1.5;">How many times does <code style="font-family:'Courier New',monospace;background:#eeeeee;padding:1px 5px;">for i in range(3, 8):</code> loop?</div>
+  <label for="q6_a" class="opt">3 times</label>
+<label for="q6_b" class="opt">8 times</label>
+<label for="q6_c" class="opt">5 times</label>
+<label for="q6_d" class="opt">6 times</label>
+
+  <div class="fb fb-bad fb6a">&#10007; range(3, 8) gives 3, 4, 5, 6, 7 — that is five values, not three.</div>
+<div class="fb fb-bad fb6b">&#10007; 8 is the stop value and is never included.</div>
+<div class="fb fb-ok fb6c">&#10003; Correct! Values 3, 4, 5, 6, 7 — five iterations in total.</div>
+<div class="fb fb-bad fb6d">&#10007; 6 times would require range(3, 9).</div>
+
+</div>
+</div>
+
+<!-- ═══ TOPIC 7 – PRE/POST-CONDITION LOOPS ═══ -->
+<div style="margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid #d0d0d0;">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid #007BA6;">
+    <div style="min-width:36px;height:36px;border-radius:50%;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">7</div>
+    <div style="font-family:'Lato',sans-serif;font-size:18pt;font-weight:700;color:#007BA6;">Pre-condition and post-condition loops</div>
+    <div style="margin-left:auto;font-family:'Lato',sans-serif;font-size:10pt;font-weight:700;color:#007BA6;background:#e3f2fd;padding:4px 12px;border-radius:20px;white-space:nowrap;border:1px solid #b3d4e8;">&#9679; ~6 minutes</div>
+  </div>
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:16px;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0 0 10px;">Use <strong style="color:#C62828;">condition-controlled loops</strong> when you do not know how many times to repeat in advance.</p>
+    <ul style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.7;padding-left:1.3em;margin:0;">
+      <li style="margin-bottom:6px;"><strong style="color:#C62828;">Pre-condition (WHILE):</strong> condition checked before each iteration. If False initially, the body never runs.</li>
+      <li><strong style="color:#C62828;">Post-condition (REPEAT&hellip;UNTIL):</strong> condition checked after each iteration. The body always runs at least once.</li>
+    </ul>
+  </div>
+  <div style="background:#1e1e2e;border-radius:6px;padding:16px 20px;margin:14px 0;overflow-x:auto;">
+    <code style="font-family:'Courier New',Courier,monospace;font-size:12pt;line-height:1.7;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#6c7086;font-style:italic;"># WHILE loop (pre-condition)</span>
+total <span style="color:#89b4fa;">=</span> <span style="color:#fab387;">0</span>
+<span style="color:#cba6f7;">while</span> total <span style="color:#89b4fa;">&lt;</span> <span style="color:#fab387;">100</span><span style="color:#89b4fa;">:</span>
+    n <span style="color:#89b4fa;">=</span> <span style="color:#89dceb;">int</span>(<span style="color:#89dceb;">input</span>(<span style="color:#a6e3a1;">"Add: "</span>))
+    total <span style="color:#89b4fa;">+=</span> n
+
+<span style="color:#6c7086;font-style:italic;"># REPEAT...UNTIL simulation (post-condition)</span>
+<span style="color:#cba6f7;">while True</span><span style="color:#89b4fa;">:</span>
+    pwd <span style="color:#89b4fa;">=</span> <span style="color:#89dceb;">input</span>(<span style="color:#a6e3a1;">"Password: "</span>)
+    <span style="color:#cba6f7;">if</span> pwd <span style="color:#89b4fa;">==</span> <span style="color:#a6e3a1;">"secret"</span><span style="color:#89b4fa;">:</span>
+        <span style="color:#cba6f7;">break</span></code>
+  </div>
+  <div style="border-left:4px solid #C62828;background:#ffebee;padding:12px 16px;border-radius:0 6px 6px 0;margin:14px 0;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#7f0000;line-height:1.6;margin:0;"><strong style="color:#C62828;">Infinite loop:</strong> if the condition never changes, the loop runs forever. Always ensure something inside the loop changes the tested variable.</p>
+  </div>
+  <div style="border-left:4px solid #007BA6;background:#e3f2fd;padding:12px 16px;border-radius:0 6px 6px 0;margin:14px 0;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#0d47a1;line-height:1.6;margin:0;">4CP0 pseudocode: <code style="font-family:'Courier New',monospace;font-weight:700;color:#007BA6;">WHILE condition DO &hellip; ENDWHILE</code> and <code style="font-family:'Courier New',monospace;font-weight:700;color:#007BA6;">REPEAT &hellip; UNTIL condition</code>.</p>
+  </div>
+  <input type="radio" id="q7_a" name="q7">
+<input type="radio" id="q7_b" name="q7">
+<input type="radio" id="q7_c" name="q7">
+<div class="qbox7" style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-top:20px;">
+  <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#10003; Check your understanding</div>
+  <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:14px;line-height:1.5;">Which loop type guarantees the body runs at least once?</div>
+  <label for="q7_a" class="opt">WHILE loop</label>
+<label for="q7_b" class="opt">REPEAT&hellip;UNTIL loop</label>
+<label for="q7_c" class="opt">FOR loop</label>
+
+  <div class="fb fb-bad fb7a">&#10007; A WHILE loop checks the condition first — if False, the body never runs.</div>
+<div class="fb fb-ok fb7b">&#10003; Correct! REPEAT...UNTIL checks the condition after the body, so it always runs at least once.</div>
+<div class="fb fb-bad fb7c">&#10007; A FOR loop runs a fixed number of times. If the range is empty, it may not run at all.</div>
+
+</div>
+</div>
+
+<!-- ═══ TOPIC 8 – BODMAS ═══ -->
+<div style="margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid #d0d0d0;">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid #007BA6;">
+    <div style="min-width:36px;height:36px;border-radius:50%;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">8</div>
+    <div style="font-family:'Lato',sans-serif;font-size:18pt;font-weight:700;color:#007BA6;">Arithmetic and BODMAS</div>
+    <div style="margin-left:auto;font-family:'Lato',sans-serif;font-size:10pt;font-weight:700;color:#007BA6;background:#e3f2fd;padding:4px 12px;border-radius:20px;white-space:nowrap;border:1px solid #b3d4e8;">&#9679; ~5 minutes</div>
+  </div>
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:16px;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0;">Python follows <strong style="color:#C62828;">BODMAS</strong> to determine the order in which operations are evaluated:</p>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;">
+    <span style="padding:8px 16px;border-radius:24px;font-family:'Lato',sans-serif;font-size:13pt;font-weight:700;background:#e8eaf6;color:#283593;border:1px solid #9fa8da;">B &ndash; Brackets</span>
+    <span style="padding:8px 16px;border-radius:24px;font-family:'Lato',sans-serif;font-size:13pt;font-weight:700;background:#fff3e0;color:#e65100;border:1px solid #ffb74d;">O &ndash; Orders</span>
+    <span style="padding:8px 16px;border-radius:24px;font-family:'Lato',sans-serif;font-size:13pt;font-weight:700;background:#e3f2fd;color:#0d47a1;border:1px solid #90caf9;">D &ndash; Division</span>
+    <span style="padding:8px 16px;border-radius:24px;font-family:'Lato',sans-serif;font-size:13pt;font-weight:700;background:#e8f5e9;color:#1b5e20;border:1px solid #81c784;">M &ndash; Multiplication</span>
+    <span style="padding:8px 16px;border-radius:24px;font-family:'Lato',sans-serif;font-size:13pt;font-weight:700;background:#ffebee;color:#7f0000;border:1px solid #ef9a9a;">A &ndash; Addition</span>
+    <span style="padding:8px 16px;border-radius:24px;font-family:'Lato',sans-serif;font-size:13pt;font-weight:700;background:#fce4ec;color:#880e4f;border:1px solid #f48fb1;">S &ndash; Subtraction</span>
+  </div>
+  <div style="background:#1e1e2e;border-radius:6px;padding:16px 20px;margin:14px 0;overflow-x:auto;">
+    <code style="font-family:'Courier New',Courier,monospace;font-size:12pt;line-height:1.7;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#89dceb;">print</span>(<span style="color:#fab387;">2</span> <span style="color:#89b4fa;">+</span> <span style="color:#fab387;">3</span> <span style="color:#89b4fa;">*</span> <span style="color:#fab387;">4</span>)     <span style="color:#6c7086;font-style:italic;"># 14  — * before +</span>
+<span style="color:#89dceb;">print</span>((<span style="color:#fab387;">2</span> <span style="color:#89b4fa;">+</span> <span style="color:#fab387;">3</span>) <span style="color:#89b4fa;">*</span> <span style="color:#fab387;">4</span>)   <span style="color:#6c7086;font-style:italic;"># 20  — brackets first</span>
+<span style="color:#89dceb;">print</span>(<span style="color:#fab387;">7</span> <span style="color:#89b4fa;">/</span> <span style="color:#fab387;">2</span>)           <span style="color:#6c7086;font-style:italic;"># 3.5 — division always gives float</span>
+<span style="color:#89dceb;">print</span>(<span style="color:#fab387;">7</span> <span style="color:#89b4fa;">//</span> <span style="color:#fab387;">2</span>)          <span style="color:#6c7086;font-style:italic;"># 3   — integer division</span></code>
+  </div>
+  <div style="border-left:4px solid #00796B;background:#e8f5e9;padding:12px 16px;border-radius:0 6px 6px 0;margin:14px 0;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;font-style:italic;color:#00796B;line-height:1.6;margin:0;">Exam strategy: add brackets to make the intended order completely clear.</p>
+  </div>
+  <input type="radio" id="q8_a" name="q8">
+<input type="radio" id="q8_b" name="q8">
+<input type="radio" id="q8_c" name="q8">
+<input type="radio" id="q8_d" name="q8">
+<div class="qbox8" style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-top:20px;">
+  <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#10003; Check your understanding</div>
+  <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:14px;line-height:1.5;">What is the result of <code style="font-family:'Courier New',monospace;background:#eeeeee;padding:1px 5px;">3 + 4 * 2 - 1</code>?</div>
+  <label for="q8_a" class="opt">13</label>
+<label for="q8_b" class="opt">10</label>
+<label for="q8_c" class="opt">14</label>
+<label for="q8_d" class="opt">6</label>
+
+  <div class="fb fb-bad fb8a">&#10007; Left-to-right would give 13, but BODMAS means * runs first.</div>
+<div class="fb fb-ok fb8b">&#10003; Correct! 4 * 2 = 8 first, then 3 + 8 - 1 = 10.</div>
+<div class="fb fb-bad fb8c">&#10007; 14 would result from the expression 2 + 3 * 4.</div>
+<div class="fb fb-bad fb8d">&#10007; You would need additional brackets to produce 6.</div>
+
+</div>
+</div>
+
+<!-- ═══ TOPIC 9 – PROCEDURES ═══ -->
+<div style="margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid #d0d0d0;">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid #007BA6;">
+    <div style="min-width:36px;height:36px;border-radius:50%;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">9</div>
+    <div style="font-family:'Lato',sans-serif;font-size:18pt;font-weight:700;color:#007BA6;">Procedures</div>
+    <div style="margin-left:auto;font-family:'Lato',sans-serif;font-size:10pt;font-weight:700;color:#007BA6;background:#e3f2fd;padding:4px 12px;border-radius:20px;white-space:nowrap;border:1px solid #b3d4e8;">&#9679; ~6 minutes</div>
+  </div>
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:16px;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0;">A <strong style="color:#C62828;">procedure</strong> is a named, reusable block of code that performs a specific task. It does <strong>not</strong> return a value. Procedures follow the <strong style="color:#C62828;">DRY principle</strong> — Don't Repeat Yourself.</p>
+  </div>
+  <div style="background:#1e1e2e;border-radius:6px;padding:16px 20px;margin:14px 0;overflow-x:auto;">
+    <code style="font-family:'Courier New',Courier,monospace;font-size:12pt;line-height:1.7;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#cba6f7;">def</span> <span style="color:#89dceb;">greet_student</span>(name, year)<span style="color:#89b4fa;">:</span>
+    <span style="color:#89dceb;">print</span>(<span style="color:#a6e3a1;">f"Welcome, {name}!"</span>)
+    <span style="color:#89dceb;">print</span>(<span style="color:#a6e3a1;">f"You are in Year {year}."</span>)
+
+<span style="color:#89dceb;">greet_student</span>(<span style="color:#a6e3a1;">"Jamie"</span>, <span style="color:#fab387;">10</span>)
+<span style="color:#89dceb;">greet_student</span>(<span style="color:#a6e3a1;">"Priya"</span>, <span style="color:#fab387;">11</span>)</code>
+  </div>
+  <div style="border-left:4px solid #00796B;background:#e8f5e9;padding:12px 16px;border-radius:0 6px 6px 0;margin:14px 0;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;font-style:italic;color:#00796B;line-height:1.6;margin:0;">Parameters are local — they only exist while the procedure runs. Changes inside do not affect variables outside.</p>
+  </div>
+  <div style="border-left:4px solid #C62828;background:#ffebee;padding:12px 16px;border-radius:0 6px 6px 0;margin:14px 0;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#7f0000;line-height:1.6;margin:0;"><strong style="color:#C62828;">Procedure vs function:</strong> a procedure performs an action but gives nothing back. A function uses <code style="font-family:'Courier New',monospace;">return</code> to send a value back. Both use <code style="font-family:'Courier New',monospace;">def</code> in Python.</p>
+  </div>
+  <input type="radio" id="q9_a" name="q9">
+<input type="radio" id="q9_b" name="q9">
+<input type="radio" id="q9_c" name="q9">
+<div class="qbox9" style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-top:20px;">
+  <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#10003; Check your understanding</div>
+  <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:14px;line-height:1.5;">What is the key difference between a procedure and a function?</div>
+  <label for="q9_a" class="opt">A procedure cannot accept parameters.</label>
+<label for="q9_b" class="opt">A procedure does not return a value to the caller.</label>
+<label for="q9_c" class="opt">A procedure uses a different keyword from a function.</label>
+
+  <div class="fb fb-bad fb9a">&#10007; Both procedures and functions can accept parameters.</div>
+<div class="fb fb-ok fb9b">&#10003; Correct! A procedure performs a task but does not send a value back. A function uses return to do so.</div>
+<div class="fb fb-bad fb9c">&#10007; In Python both procedures and functions are defined using def.</div>
+
+</div>
+</div>
+
+<!-- ═══ TOPIC 10 – FUNCTIONS ═══ -->
+<div style="margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid #d0d0d0;">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid #007BA6;">
+    <div style="min-width:36px;height:36px;border-radius:50%;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">10</div>
+    <div style="font-family:'Lato',sans-serif;font-size:18pt;font-weight:700;color:#007BA6;">Functions</div>
+    <div style="margin-left:auto;font-family:'Lato',sans-serif;font-size:10pt;font-weight:700;color:#007BA6;background:#e3f2fd;padding:4px 12px;border-radius:20px;white-space:nowrap;border:1px solid #b3d4e8;">&#9679; ~6 minutes</div>
+  </div>
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:16px;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0;">A <strong style="color:#C62828;">function</strong> is a named block of code that performs a calculation and <strong>returns a value</strong> to the caller using the <code style="font-family:'Courier New',monospace;">return</code> statement.</p>
+  </div>
+  <div style="background:#1e1e2e;border-radius:6px;padding:16px 20px;margin:14px 0;overflow-x:auto;">
+    <code style="font-family:'Courier New',Courier,monospace;font-size:12pt;line-height:1.7;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#cba6f7;">def</span> <span style="color:#89dceb;">area_rectangle</span>(length, width)<span style="color:#89b4fa;">:</span>
+    area <span style="color:#89b4fa;">=</span> length <span style="color:#89b4fa;">*</span> width
+    <span style="color:#cba6f7;">return</span> area
+
+<span style="color:#cba6f7;">def</span> <span style="color:#89dceb;">is_even</span>(number)<span style="color:#89b4fa;">:</span>
+    <span style="color:#cba6f7;">return</span> number <span style="color:#89b4fa;">%</span> <span style="color:#fab387;">2</span> <span style="color:#89b4fa;">==</span> <span style="color:#fab387;">0</span>
+
+room_area <span style="color:#89b4fa;">=</span> <span style="color:#89dceb;">area_rectangle</span>(<span style="color:#fab387;">5</span>, <span style="color:#fab387;">3</span>)
+<span style="color:#89dceb;">print</span>(room_area)    <span style="color:#6c7086;font-style:italic;"># 15</span>
+<span style="color:#89dceb;">print</span>(<span style="color:#89dceb;">is_even</span>(<span style="color:#fab387;">7</span>))   <span style="color:#6c7086;font-style:italic;"># False</span>
+<span style="color:#89dceb;">print</span>(<span style="color:#89dceb;">is_even</span>(<span style="color:#fab387;">12</span>))  <span style="color:#6c7086;font-style:italic;"># True</span></code>
+  </div>
+  <div style="border-left:4px solid #00796B;background:#e8f5e9;padding:12px 16px;border-radius:0 6px 6px 0;margin:14px 0;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;font-style:italic;color:#00796B;line-height:1.6;margin:0;">Scope: variables inside a function are local — deleted when the function ends. Use <code style="font-family:'Courier New',monospace;">return</code> to pass the value back out.</p>
+  </div>
+  <input type="radio" id="q10_a" name="q10">
+<input type="radio" id="q10_b" name="q10">
+<input type="radio" id="q10_c" name="q10">
+<div class="qbox10" style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-top:20px;">
+  <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#10003; Check your understanding</div>
+  <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:14px;line-height:1.5;">What does the <code style="font-family:'Courier New',monospace;background:#eeeeee;padding:1px 5px;">return</code> statement do in a function?</div>
+  <label for="q10_a" class="opt">It prints a value to the screen.</label>
+<label for="q10_b" class="opt">It sends a value back to the caller and exits the function.</label>
+<label for="q10_c" class="opt">It stops the entire program.</label>
+
+  <div class="fb fb-bad fb10a">&#10007; return sends a value back — it does not print to the screen.</div>
+<div class="fb fb-ok fb10b">&#10003; Correct! return sends a value back to the caller and exits the function immediately.</div>
+<div class="fb fb-bad fb10c">&#10007; return exits the current function only, not the whole program.</div>
+
+</div>
+</div>
+
+<!-- ═══ SUMMARY ═══ -->
+<div>
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid #007BA6;">
+    <div style="min-width:36px;height:36px;border-radius:50%;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:16pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">&#10003;</div>
+    <div style="font-family:'Lato',sans-serif;font-size:18pt;font-weight:700;color:#007BA6;">Summary and revision checklist</div>
+  </div>
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:16px;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0;">You have now worked through all 11 pre-learning topics. Use the checklist below to identify any topics to revisit before your lesson or assessment.</p>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid #d0d0d0;border-radius:6px;margin-bottom:8px;background:#fff;font-family:'Lato',sans-serif;font-size:14pt;color:#333333;"><span style="font-size:18pt;color:#388e3c;flex-shrink:0;">&#10003;</span>Topic 1 — Variables and constants</div>
+  <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid #d0d0d0;border-radius:6px;margin-bottom:8px;background:#fff;font-family:'Lato',sans-serif;font-size:14pt;color:#333333;"><span style="font-size:18pt;color:#388e3c;flex-shrink:0;">&#10003;</span>Topic 2 — Basic data types</div>
+  <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid #d0d0d0;border-radius:6px;margin-bottom:8px;background:#fff;font-family:'Lato',sans-serif;font-size:14pt;color:#333333;"><span style="font-size:18pt;color:#388e3c;flex-shrink:0;">&#10003;</span>Topic 3 — Input and output</div>
+  <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid #d0d0d0;border-radius:6px;margin-bottom:8px;background:#fff;font-family:'Lato',sans-serif;font-size:14pt;color:#333333;"><span style="font-size:18pt;color:#388e3c;flex-shrink:0;">&#10003;</span>Topic 4 — Arithmetic, Boolean and logical operators</div>
+  <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid #d0d0d0;border-radius:6px;margin-bottom:8px;background:#fff;font-family:'Lato',sans-serif;font-size:14pt;color:#333333;"><span style="font-size:18pt;color:#388e3c;flex-shrink:0;">&#10003;</span>Topic 5 — Selection</div>
+  <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid #d0d0d0;border-radius:6px;margin-bottom:8px;background:#fff;font-family:'Lato',sans-serif;font-size:14pt;color:#333333;"><span style="font-size:18pt;color:#388e3c;flex-shrink:0;">&#10003;</span>Topic 6 — Count-controlled loops</div>
+  <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid #d0d0d0;border-radius:6px;margin-bottom:8px;background:#fff;font-family:'Lato',sans-serif;font-size:14pt;color:#333333;"><span style="font-size:18pt;color:#388e3c;flex-shrink:0;">&#10003;</span>Topic 7 — Pre and post-condition loops</div>
+  <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid #d0d0d0;border-radius:6px;margin-bottom:8px;background:#fff;font-family:'Lato',sans-serif;font-size:14pt;color:#333333;"><span style="font-size:18pt;color:#388e3c;flex-shrink:0;">&#10003;</span>Topic 8 — Arithmetic and BODMAS</div>
+  <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid #d0d0d0;border-radius:6px;margin-bottom:8px;background:#fff;font-family:'Lato',sans-serif;font-size:14pt;color:#333333;"><span style="font-size:18pt;color:#388e3c;flex-shrink:0;">&#10003;</span>Topic 9 — Procedures</div>
+  <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid #d0d0d0;border-radius:6px;margin-bottom:16px;background:#fff;font-family:'Lato',sans-serif;font-size:14pt;color:#333333;"><span style="font-size:18pt;color:#388e3c;flex-shrink:0;">&#10003;</span>Topic 10 — Functions</div>
+  <div style="border-left:4px solid #007BA6;background:#e3f2fd;padding:12px 16px;border-radius:0 6px 6px 0;margin:14px 0;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#0d47a1;line-height:1.6;margin:0;">Remember the 4CP0 pseudocode keywords: <code style="font-family:'Courier New',monospace;font-weight:700;color:#007BA6;">INPUT</code> &nbsp;<code style="font-family:'Courier New',monospace;font-weight:700;color:#007BA6;">OUTPUT</code> &nbsp;<code style="font-family:'Courier New',monospace;font-weight:700;color:#007BA6;">IF&hellip;THEN&hellip;ELSE&hellip;ENDIF</code> &nbsp;<code style="font-family:'Courier New',monospace;font-weight:700;color:#007BA6;">FOR&hellip;TO&hellip;NEXT</code> &nbsp;<code style="font-family:'Courier New',monospace;font-weight:700;color:#007BA6;">WHILE&hellip;ENDWHILE</code> &nbsp;<code style="font-family:'Courier New',monospace;font-weight:700;color:#007BA6;">REPEAT&hellip;UNTIL</code> &nbsp;<code style="font-family:'Courier New',monospace;font-weight:700;color:#007BA6;">PROCEDURE</code> &nbsp;<code style="font-family:'Courier New',monospace;font-weight:700;color:#007BA6;">FUNCTION</code> &nbsp;<code style="font-family:'Courier New',monospace;font-weight:700;color:#007BA6;">RETURN</code></p>
+  </div>
+  <div style="border-left:4px solid #00796B;background:#e8f5e9;padding:12px 16px;border-radius:0 6px 6px 0;margin:14px 0;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;font-style:italic;color:#00796B;line-height:1.6;margin:0;">Next steps: practice writing short programs from scratch, trace through algorithms by hand, and attempt past paper questions on each topic.</p>
+  </div>
+</div>
+
+  </div>
+</div>
+</body>
+</html>
